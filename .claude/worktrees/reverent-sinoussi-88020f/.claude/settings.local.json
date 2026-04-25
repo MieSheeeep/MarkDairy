@@ -13,7 +13,23 @@
       "Bash(git gc *)",
       "Bash(ssh -T -o ConnectTimeout=10 -p 443 git@ssh.github.com)",
       "Bash(git -C \"E:/项目/MarkDairy\" status --short)",
-      "Bash(git -C \"E:/项目/MarkDairy\" reset --mixed HEAD)"
+      "Bash(git -C \"E:/项目/MarkDairy\" reset --mixed HEAD)",
+      "Bash(git -C \"E:/项目/MarkDairy/.claude/worktrees/reverent-sinoussi-88020f\" add src/main/index.ts)",
+      "Bash(git -C E:/项目/MarkDairy/.claude/worktrees/reverent-sinoussi-88020f commit -m ' *)",
+      "Read(//e/项目/MarkDairy/.git/**)",
+      "Bash(git -C \"E:/项目/MarkDairy\" worktree list)",
+      "Bash(git -C \"E:/项目/MarkDairy\" log --oneline -10)",
+      "Bash(git -C \"E:/项目/MarkDairy\" branch -a)",
+      "Bash(git -C \"E:/项目/MarkDairy\" reflog --all)",
+      "Bash(git -C \"E:/项目/MarkDairy\" fsck --no-reflogs)",
+      "Bash(git -C \"E:/项目/MarkDairy/.claude/worktrees/reverent-sinoussi-88020f\" status --short)",
+      "Bash(git -C \"E:/项目/MarkDairy/.claude/worktrees/reverent-sinoussi-88020f\" log --oneline origin/claude/reverent-sinoussi-88020f..HEAD)",
+      "Bash(git -C \"E:/项目/MarkDairy\" log --oneline -5)",
+      "Bash(git -C \"E:/项目/MarkDairy\" remote -v)",
+      "Bash(git -C \"E:/项目/MarkDairy\" fetch origin --all)",
+      "Bash(git -C \"E:/项目/MarkDairy\" branch -r)",
+      "Bash(GIT_SSH_COMMAND=\"ssh -p 443 -o HostName=ssh.github.com\" git -C \"E:/项目/MarkDairy\" fetch --all)",
+      "Bash(git -C \"E:/项目/MarkDairy\" ls-remote ssh://git@ssh.github.com:443/MieSheeeep/MarkDairy.git)"
     ]
   }
 }

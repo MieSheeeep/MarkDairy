@@ -103,7 +103,7 @@ const createMainWindow = async (): Promise<void> => {
     minHeight: 720,
     show: false,
     webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
+      preload: join(__dirname, '../preload/preload.mjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
