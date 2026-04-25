@@ -1,0 +1,67 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(npm run dev)",
+            "Bash(npm run build)",
+            "Bash(npm run lint*)",
+            "Bash(npm run typecheck)",
+            "Bash(npx tsc*)",
+            "Bash(npx eslint*)",
+            "Bash(npx vite*)",
+            "Bash(npm install*)",
+            "Bash(npm uninstall*)",
+            "Bash(git add*)",
+            "Bash(git commit*)",
+            "Bash(git diff*)",
+            "Bash(git status)",
+            "Bash(git log*)",
+            "Bash(git branch*)",
+            "Bash(git checkout*)",
+            "Bash(git stash*)",
+            "Bash(mkdir*)",
+            "Bash(cp *)",
+            "Bash(cat *)",
+            "Bash(head *)",
+            "Bash(tail *)",
+            "Bash(wc *)",
+            "Bash(find *)",
+            "Read",
+            "Glob",
+            "Grep"
+        ],
+        "deny": [
+            "Read(.env)",
+            "Read(.env.*)",
+            "Bash(rm -rf *)",
+            "Bash(git push*)",
+            "Bash(git reset --hard*)",
+            "Bash(curl*)",
+            "Bash(wget*)"
+        ]
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "cd $CWD && grep -n '#[0-9a-fA-F]\\{3,8\\}' $(echo $TOOL_INPUT | jq -r '.file_path // empty' 2>/dev/null) 2>/dev/null | grep -v 'node_modules\\|dist\\|\\.json' | head -5 | while read line; do echo \"{\\\"feedback\\\": \\\"⚠️ 发现硬编码颜色: $line\\\"}\" ; done",
+                        "timeout": 5
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "cd $CWD && [ -f tsconfig.json ] && npx tsc --noEmit 2>&1 | tail -5 || true",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ]
+    }
+}

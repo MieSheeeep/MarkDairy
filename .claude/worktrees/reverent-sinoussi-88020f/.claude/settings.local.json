@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init *)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(echo \"ready: $?\")",
+      "Bash(git update-index *)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --force --index-filter 'git rm -rf --cached --ignore-unmatch node_modules out dist release tsconfig.main.tsbuildinfo tsconfig.renderer.tsbuildinfo' --prune-empty --tag-name-filter cat -- --all)",
+      "Bash(git update-ref *)",
+      "Bash(git reflog *)",
+      "Bash(git gc *)",
+      "Bash(ssh -T -o ConnectTimeout=10 -p 443 git@ssh.github.com)",
+      "Bash(git -C \"E:/项目/MarkDairy\" status --short)",
+      "Bash(git -C \"E:/项目/MarkDairy\" reset --mixed HEAD)"
+    ]
+  }
+}
